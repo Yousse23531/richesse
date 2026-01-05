@@ -4,6 +4,7 @@ export interface Product {
   description: string;
   price: string;
   image: string;
+  additionalImages?: string[];
   addedDate: Date;
 }
 
@@ -26,26 +27,11 @@ export const products: Product[] = [
   },
   {
     id: 3,
-    name: 'Bougies style mythologiques - Variante 1',
+    name: 'Bougies style mythologiques',
     description: 'Collection de bougies inspirées des divinités mythologiques',
     price: '12 TND',
     image: 'b3.jpeg',
-    addedDate: new Date(),
-  },
-  {
-    id: 4,
-    name: 'Bougies style mythologiques - Variante 2',
-    description: 'Collection de bougies inspirées des divinités mythologiques',
-    price: '12 TND',
-    image: 'b4.jpeg',
-    addedDate: new Date(),
-  },
-  {
-    id: 5,
-    name: 'Bougies style mythologiques - Variante 3',
-    description: 'Collection de bougies inspirées des divinités mythologiques',
-    price: '12 TND',
-    image: 'b5.jpeg',
+    additionalImages: ['b4.jpeg', 'b5.jpeg'],
     addedDate: new Date(),
   },
 ];

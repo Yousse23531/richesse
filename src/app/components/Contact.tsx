@@ -62,8 +62,8 @@ Message: ${message}`;
               </div>
               <div>
                 <h3 className="text-neutral-800 mb-1">Email</h3>
-                <a href="mailto:contact@lumiereparfumee.tn" className="text-neutral-600 hover:text-amber-700 transition-colors">
-                  contact@lumiereparfumee.tn
+                <a href="mailto:richessedessenteurs@gmail.com" className="text-neutral-600 hover:text-amber-700 transition-colors">
+                  richessedessenteurs@gmail.com
                 </a>
               </div>
             </div>

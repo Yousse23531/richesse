@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { X } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '../data/products';
+import { useState } from 'react';
 
 interface ProductModalProps {
   product: Product;
@@ -10,6 +11,18 @@ interface ProductModalProps {
 
 export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
   if (!isOpen) return null;
+
+  // Combine main image with additional images
+  const allImages = [product.image, ...(product.additionalImages || [])];
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const nextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % allImages.length);
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
+  };
 
   return (
     <AnimatePresence>
@@ -36,23 +49,42 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-6">
             <div>
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-auto rounded-lg object-cover aspect-square"
-              />
-              
-              {/* Placeholder for additional images - in a real implementation, you would have multiple images */}
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                <div className="aspect-square bg-neutral-100 rounded-lg flex items-center justify-center">
-                  <span className="text-neutral-400 text-sm">Photo 1</span>
-                </div>
-                <div className="aspect-square bg-neutral-100 rounded-lg flex items-center justify-center">
-                  <span className="text-neutral-400 text-sm">Photo 2</span>
-                </div>
-                <div className="aspect-square bg-neutral-100 rounded-lg flex items-center justify-center">
-                  <span className="text-neutral-400 text-sm">Photo 3</span>
-                </div>
+              <div className="relative aspect-square">
+                <img
+                  src={allImages[currentImageIndex]}
+                  alt={`${product.name} - Image ${currentImageIndex + 1}`}
+                  className="w-full h-full object-cover rounded-lg"
+                />
+                
+                {allImages.length > 1 && (
+                  <>
+                    <button
+                      onClick={prevImage}
+                      className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/80 hover:bg-white transition-colors"
+                    >
+                      <ChevronLeft className="w-5 h-5 text-neutral-800" />
+                    </button>
+                    <button
+                      onClick={nextImage}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/80 hover:bg-white transition-colors"
+                    >
+                      <ChevronRight className="w-5 h-5 text-neutral-800" />
+                    </button>
+                    
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+                      {allImages.map((_, index) => (
+                        <button
+                          key={index}
+                          onClick={() => setCurrentImageIndex(index)}
+                          className={`w-3 h-3 rounded-full ${
+                            index === currentImageIndex ? 'bg-amber-700' : 'bg-white/50'
+                          }`}
+                          aria-label={`Go to image ${index + 1}`}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
@@ -61,26 +93,7 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
               <p className="text-xl text-amber-700 mb-4">{product.price}</p>
               <p className="text-neutral-600 mb-6">{product.description}</p>
               
-              <div className="space-y-4">
-                <div>
-                  <h3 className="font-semibold text-neutral-800 mb-2">Description</h3>
-                  <p className="text-neutral-600">
-                    Découvrez cette magnifique bougie artisanale parfumée. Fabriquée avec des ingrédients naturels de qualité, 
-                    elle vous offrira une expérience olfactive inoubliable. Notre bougie brûle de manière uniforme et parfume 
-                    délicatement votre intérieur.
-                  </p>
-                </div>
-                
-                <div>
-                  <h3 className="font-semibold text-neutral-800 mb-2">Durée de combustion</h3>
-                  <p className="text-neutral-600">40-50 heures</p>
-                </div>
-                
-                <div>
-                  <h3 className="font-semibold text-neutral-800 mb-2">Composition</h3>
-                  <p className="text-neutral-600">Cire végétale, huiles essentielles naturelles</p>
-                </div>
-              </div>
+
               
               <button 
                 onClick={() => {
